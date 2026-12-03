@@ -174,8 +174,6 @@ def count_squares(map):
                         if map[i + d][j + r] == "#":
                             if map[i + d + r][j + r - d] == "#":
                                 count += map[i + r][j - d] == "#"
-                                #if map[i + r][j - d] == "#":
-                                    #print(f"({i},{j}) -> ({i + d},{j + r}) -> ({i + d + r},{j + r - d}) -> ({i + r},{j - d})")
     return count
 
 # need i + d + r < len(map)
