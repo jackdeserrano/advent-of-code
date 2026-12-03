@@ -185,13 +185,4 @@ def count_squares(map):
 # but we are assuming d < j + 1
 # so it's okay
 
-start = time.perf_counter()
-count_squares(map)
-end = time.perf_counter()
-print(end - start)
 print(count_squares(map))
-
-for n in range(50):
-    map = ["#" * n] * n
-    print(f"{count_squares(map)},")
-
