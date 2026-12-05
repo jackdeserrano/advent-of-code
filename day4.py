@@ -3999,9 +3999,7 @@ by"""
 barcode = barcodes.replace("\n", "")
 barcodes = barcodes.splitlines()
 
-primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181,
-          191, 193, 197, 199, 211, 223]
-colours = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
+colours_list = ["r", "o", "y", "g", "b", "v"]
 
 def hash(b):
     h = 1
@@ -4040,4 +4038,41 @@ for b in barcodes:
 
 print(answer)
 
-print(number_of_instructions(barcode))
+import time
+
+start = time.perf_counter()
+answer_1 = number_of_instructions(barcode)
+end = time.perf_counter()
+
+print(answer_1, end - start)
+
+def where_do_you_exist(c, s):
+    where = set()
+    for i in range(len(s)):
+        if s[i] == c:
+            where.add(i)
+    return where
+
+bases = [2, 3, 5, 6, 7, 10]
+
+def number_of_instructions_slow(b):
+    where = [where_do_you_exist(c, b) for c in colours_list]
+    for i in range(1, len(b)):
+        past = set()
+        good = True
+        for w in where:
+            w_reduced = {c % i for c in w}
+            if not past.isdisjoint(w_reduced):
+                good = False
+                break
+            past.update(w_reduced)
+        if good:
+            return i
+
+    return len(b)
+
+start = time.perf_counter()
+answer_2 = number_of_instructions_slow(barcode)
+end = time.perf_counter()
+
+print(answer_2, end - start)
