@@ -1,5 +1,4 @@
 from collections import defaultdict
-import numpy as np
 
 manual = """276-86,422
 793-1342,1059,623
@@ -1571,7 +1570,6 @@ grid = defaultdict(set) # adjacency list
 
 manual_list = manual.splitlines()
 possibilities = set()
-thing = []
 
 for wire in manual_list:
     lights = wire.split("-")
@@ -1618,12 +1616,6 @@ middle = next(iter(possibilities))
 
 print(middle)
 
-
-# i understand that this is not good. i understand 
-# that some of this is tailored to the input. but
-# not all of it. so that's probably worse.
-
-
 all_corners = set().union(*corners_sets)
 
 def traverse_layer_until_corner(light, direction_light):
@@ -1663,7 +1655,6 @@ def get_quadrant(light):
     if light in all_corners:
         for i in range(len(corners_sets)):
             if light in corners_sets[i]:
-                print(i)
                 return corners[i].index(light)
     corner_1 = traverse_layer_until_corner(light, grid_only_same_layer[light][0])
     corner_2 = traverse_layer_until_corner(light, grid_only_same_layer[light][1])
@@ -1692,11 +1683,15 @@ def traverse_layer(start_light, direction_light, end_light):
         next_light = grid_only_same_layer[curr_light][0] if prev_light == grid_only_same_layer[curr_light][1] else grid_only_same_layer[curr_light][1]
         distance += 1
 
-# "1" and "3" are in the same layer
+# here i'm using the specific input. i will try to mark where it would go wrong with other input.
+
+# "1" and "3" are in the same layer, so we can use their coordinates to locate the positive quadrant
+# otherwise need an altogether different strategy
 delta_x = coordinates["3"][0] - coordinates["1"][0]
 delta_y = coordinates["3"][1] - coordinates["1"][1]
 
-# may not work but in this case it does
+# this only works since only one corner is passed between "1" and "3"
+# otherwise need alternating sums
 if set(traverse_layer("1", grid_only_same_layer["1"][0], "3")) == {abs(delta_x), abs(delta_y)}:
     direction_light = grid_only_same_layer["1"][0]
 else:
@@ -1704,8 +1699,10 @@ else:
 
 distances = traverse_layer("1", direction_light, "3")
 
+# as mentioned there may not be just one turning quadrant
 turning_quadrant = get_quadrant(traverse_layer_until_corner("1", direction_light)[0])
 
+# the positive quadrant is the one after the turning quadrant on the way from "1" to "3"
 for i in range(4):
     good = True
     if i == turning_quadrant:
@@ -1713,17 +1710,15 @@ for i in range(4):
     new_distances = traverse_layer("1", direction_light, corners[useful_layers["1"]][i])
     if len(distances) != len(new_distances):
         continue
-    for j in range(len(distances) - 1):
-        if distances[j] != new_distances[j]:
-            good = False
-            break
-    if not good:
+    if len(distances) > 1 and distances[0] != new_distances[0]:
         continue
     if new_distances[-1] >= distances[-1]:
         distance_to_next_corner = new_distances[-1] - distances[-1]
         positive_quadrant = i
         break
 
+# start at "3", go to the positive corner in that layer, move to the positive corner in the layer of "2026",
+# then traverse to "2026"
 curr_coordinates = coordinates["3"]
 
 curr_coordinates[1] += distance_to_next_corner
