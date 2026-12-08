@@ -923,8 +923,20 @@ for location in instructions:
 # done. if not then we keep track of W in a set called has_translation. now, in the case where
 # we add to has_middle or has_translation, we check if Y is in has_translation or W is in
 # has_middle. if so then done. think about this example to see why:
-#     A is at 0,0
-#     B is between A and C
-#     C is +1,0 from B
+#     Y is at 0,0
+#     X is between Y and Z
+#     Z is +1,0 from X
 # also, we keep adding to known_coordinates.
-# this approach is too slow.
+# SHOVEL is at the perfect position so that we can find it "naively":
+known_coordinates = set(known_coordinates)
+new_coordinates = known_coordinates.copy()
+
+while new_coordinates:
+    new_coordinates = set()
+    for instruction in instructions:
+        for j in range(len(instructions[instruction])):
+            locations_in_instruction = set(filter(lambda x: isinstance(x, str), instructions[instruction][j]))
+            if locations_in_instruction.issubset(known_coordinates):
+                new_coordinates.add(instruction)
+    new_coordinates -= known_coordinates
+    known_coordinates |= new_coordinates
