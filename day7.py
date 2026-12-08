@@ -828,7 +828,7 @@ for instruction in instructions_lst:
 
 locations = {location: i for i, location in enumerate(locations)}
 
-rows = sympy.zeros(2 * len(instructions_lst), 2 * len(locations) + 1, dtype = int)
+rows = sympy.zeros(2 * len(instructions_lst), 2 * len(locations) + 1)
 
 which_row = 0
 
