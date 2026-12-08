@@ -1,5 +1,4 @@
 from collections import defaultdict
-import numpy
 import sympy
 
 instructions_str = """SS is -11,+78 from RF
@@ -790,10 +789,6 @@ GSNCP is -118,-126 from PJ
 HTJSPV is between VMN and VKBCR
 BQ is +45,+253 from NH
 VRC is -124,+32 from FJGBDN"""
-
-#instructions_str = """A is at 10,10
-#B is between A and C
-#C is +4,+4 from B"""
 
 # i did not totally delete my first approach
 
