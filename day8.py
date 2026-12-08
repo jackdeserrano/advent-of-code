@@ -20,13 +20,14 @@ while len(s) < password_start + password_length:
 print(s[password_start - 1 : password_start - 1 + password_length])
 
 # split the resulting string into blocks, 0th block having length len(seed) 
-# and the nth block having length n * (n + 1) / 2. say you want the character 
-# at index i. determine which block you're in. say it's block n. block n consists 
-# of the (n - 1)th through (n - 1) + (n - 1) = 2 * n - 2 th characters but in 
-# reverse order. since you're in block n, i = len(seed) + (n - 1) * n / 2 + j for
-# some j, and this means that the character at index i is the same as the character 
-# at index 2 * n - 2 - j, which in terms of i is 2 * n - 2 + len(seed) + (n - 1) * n / 2 - i, 
-# and this is less than i. repeating this process will get us to the 0th block, the seed. 
+# and the nth block having length n. say you want the character at index i. 
+# determine which block you're in. say it's block n. block n consists of the 
+# (n - 1)th through (n - 1) + (n - 1) = 2 * n - 2 th characters but in reverse 
+# order. since you're in block n, i = len(seed) + (n - 1) * n / 2 + j for some 
+# j, and this means that the character at index i is the same as the character 
+# at index 2 * n - 2 - j, which in terms of i
+# is 2 * n - 2 + len(seed) + (n - 1) * n / 2 - i,  and this is less than i. 
+# repeating this process will get us to the 0th block, the seed. 
 # i'm sure you can optimize it but just do this for each index you want and concatenate
 
 seed = "nhvfdcbj"
